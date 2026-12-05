@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenClaw in Chrome</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">OpenClaw</div>
+    <div class="header-actions">
+      <button id="new-chat" title="New chat">+ New chat</button>
+      <button id="toggle-settings" title="Gateway Settings">&#9881;</button>
+    </div>
+  </header>
+
+  <section id="settings-panel" class="hidden">
+    <label>
+      Gateway HTTP / OpenAI-Compatible Endpoint
+      <input type="text" id="gateway-url" placeholder="https://your-host:18789/v1/chat/completions" />
+    </label>
+    <label>
+      Gateway Token
+      <input type="password" id="gateway-token" placeholder="Bearer token..." />
+    </label>
+    <button id="save-settings">Save</button>
+
+    <div id="chat-options">
+      <div class="row">
+        <label class="field">
+          Session
+          <select id="session-select"></select>
+        </label>
+        <button id="delete-chat" title="Delete this chat">Delete</button>
+      </div>
+      <div class="row">
+        <label class="field">
+          Agent
+          <select id="agent-select"></select>
+        </label>
+        <button id="refresh-agents" title="Reload agents from gateway">Reload</button>
+      </div>
+      <label class="field">
+        Model override (blank = agent default)
+        <input type="text" id="model-input" placeholder="e.g. openai/gpt-5.4" />
+      </label>
+    </div>
+  </section>
+
+  <div id="status-line"></div>
+
+  <main id="chat-log"></main>
+
+  <footer>
+    <div class="context-bar">
+      <label>
+        <input type="checkbox" id="include-page" />
+        Read &amp; control active tab
+      </label>
+    </div>
+    <form id="prompt-form">
+      <textarea id="prompt-input" rows="2" placeholder="Ask OpenClaw or tell it what to do on this page..."></textarea>
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
