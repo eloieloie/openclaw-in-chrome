@@ -1,6 +1,6 @@
 # OpenClaw in Chrome
 
-A Chrome side panel extension (Manifest V3) for chatting with an [OpenClaw](https://github.com/openclaw/openclaw) gateway and letting it read and control the active browser tab.
+A Chrome side panel extension (Manifest V3) for chatting with an OpenClaw gateway (typically at `127.0.0.1:18789`) and letting it read and control the active browser tab.
 
 ![Screenshot](store-assets/screenshot-1280x800.png)
 
@@ -26,7 +26,7 @@ A Chrome side panel extension (Manifest V3) for chatting with an [OpenClaw](http
 ## Setup
 
 1. Open the settings (gear icon) in the side panel.
-2. Enter the gateway endpoint, e.g. `https://your-host:18789/v1/chat/completions`.
+2. Enter the gateway endpoint, e.g. `http://127.0.0.1:18789/v1/chat/completions`.
 3. Enter the gateway token (sent as a `Bearer` token), then click **Save** and grant access to the gateway address when prompted.
 4. Pick an agent, or click **Reload** to fetch the list from the gateway.
 
